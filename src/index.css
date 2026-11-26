@@ -1,0 +1,350 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg-main: #F5F5F2;
+  --surface: #FFFFFF;
+  --primary: #34443B;
+  --secondary: #68776A;
+  --accent: #D88B45;
+  --text-main: #252B27;
+  --text-sub: #777F79;
+  --border: #E5E7E2;
+  --warning: #D99A35;
+  --danger: #C65348;
+  --success: #55836A;
+
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Custom Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F5F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5D8D2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B6BBB1;
+}
+
+/* Page Enter Transition (Smooth & Fluid) */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered Fade In Up Entrance */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Staggered Zoom In Entrance */
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-zoom-in {
+  animation: zoomIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Animation Delays for Natural Flow */
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+
+/* Floating Sunbeams & Ambient Dust Orbs */
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(15px, -20px) scale(1.15);
+    opacity: 0.75;
+  }
+}
+
+.animate-orb-1 {
+  animation: orbFloat 9s ease-in-out infinite;
+}
+
+.animate-orb-2 {
+  animation: orbFloat 12s ease-in-out infinite reverse;
+}
+
+/* Spring Hover Physics on Cards */
+.farm-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7E2;
+  border-radius: 16px;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.farm-card:hover {
+  border-color: #D2D6CE;
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 36px -8px rgba(37, 43, 39, 0.1);
+}
+
+/* Ken Burns Slow Cinematic Zoom for Hero */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-kenburns {
+  animation: kenBurns 24s ease-in-out infinite alternate;
+}
+
+/* Smooth Floating Animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Subtle Pulse Glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.15);
+  }
+}
+
+.animate-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* Radar Ping Beacon for Live Telemetry */
+@keyframes radarPing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(85, 131, 106, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(85, 131, 106, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(85, 131, 106, 0);
+  }
+}
+
+.radar-ping {
+  animation: radarPing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Wave Shimmer Effect */
+@keyframes waveShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-shimmer {
+  background-size: 200% 200%;
+  animation: waveShift 3s ease infinite;
+}
+
+/* Gentle Bounce for Scroll Indicator */
+@keyframes scrollBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(6px);
+  }
+  60% {
+    transform: translateY(3px);
+  }
+}
+
+.animate-scroll-indicator {
+  animation: scrollBounce 2s infinite;
+}
+
+/* Tactile Pill Button (Crooked Toe Farm Style with warm glow) */
+.btn-pill-orange {
+  background-color: #D88B45;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(216, 139, 69, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-pill-orange:hover {
+  background-color: #C67833;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(216, 139, 69, 0.4);
+}
+
+.btn-pill-orange:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 8px rgba(216, 139, 69, 0.2);
+}
+
+/* Shimmer Sheen on Hover */
+.btn-pill-orange::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+}
+
+.btn-pill-orange:hover::after {
+  left: 120%;
+}
+
+/* Tactile Button Feedback */
+.btn-tactile {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.96);
+}
+
+/* Subtle border utility */
+.farm-border {
+  border-color: #E5E7E2;
+}
+
+/* Status dots */
+.status-indicator-online {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #55836A;
+  box-shadow: 0 0 0 2px rgba(85, 131, 106, 0.2);
+}
+
+.status-indicator-offline {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #D99A35;
+  box-shadow: 0 0 0 2px rgba(217, 154, 53, 0.2);
+}
+
+/* Print utility for operational reports */
+@media print {
+  nav, footer, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+  .farm-card {
+    border: 1px solid #CCCCCC !important;
+    box-shadow: none !important;
+  }
+}

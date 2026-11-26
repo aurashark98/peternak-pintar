@@ -1,0 +1,10 @@
+{
+  "description": "Manage your smart poultry coop effortlessly with a user-friendly dashboard that monitors temperature, feed levels, and water status, ensuring optimal care.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
