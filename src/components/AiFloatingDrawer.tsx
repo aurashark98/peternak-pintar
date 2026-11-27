@@ -157,7 +157,7 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
       {/* Floating Action Button (Always Accessible at Bottom-Right) */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
         {!isOpen && (
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-[#E5E7E2] text-xs font-medium text-[#252B27] animate-fade-in">
+          <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-[#E5E7E2] text-xs font-medium text-[#252B27] animate-fade-in hover:shadow-xl transition-shadow">
             <span className="w-2 h-2 rounded-full bg-[#55836A] radar-ping" />
             <span>AI Peternak Aktif</span>
           </div>
@@ -166,7 +166,7 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="relative w-14 h-14 rounded-full bg-[#D88B45] hover:bg-[#C67833] text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer group"
-          title="Buka AI Command Drawer"
+          title={isOpen ? "Tutup Chat AI" : "Buka AI Assistant Melayang"}
         >
           {isOpen ? (
             <X className="w-6 h-6 transition-transform group-hover:rotate-90" />
@@ -179,38 +179,39 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
         </button>
       </div>
 
-      {/* Slide-over Drawer Panel */}
+      {/* Floating Chat Modal Card (Melayang di Pojok Kanan Bawah) */}
       {isOpen && (
-        <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-white shadow-2xl border-l border-[#E5E7E2] flex flex-col animate-in slide-in-from-right duration-300">
-          {/* Drawer Header */}
-          <div className="p-4 bg-[#34443B] text-white flex items-center justify-between">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[560px] max-h-[calc(100vh-7.5rem)] bg-white rounded-3xl shadow-2xl shadow-black/20 border border-[#E5E7E2] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300">
+          {/* Floating Header */}
+          <div className="p-4 bg-[#34443B] text-white flex items-center justify-between shrink-0 shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center ring-2 ring-white/10">
                 <Bot className="w-5 h-5 text-[#D88B45]" />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-sm">Autonomous Farm Agent</h3>
+                <h3 className="font-serif font-bold text-sm tracking-wide">Autonomous Farm Agent</h3>
                 <div className="flex items-center gap-1.5 text-[11px] text-white/80">
                   <span className="w-2 h-2 rounded-full bg-[#55836A] inline-block" />
-                  <span>ESP32 IP: {espIp}</span>
+                  <span>ESP32: {espIp}</span>
                 </div>
               </div>
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors cursor-pointer"
+              title="Tutup Panel"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Quick Hardware Action Chips */}
-          <div className="p-3 bg-[#F5F5F2] border-b border-[#E5E7E2] flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div className="p-2.5 bg-[#F5F5F2] border-b border-[#E5E7E2] flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
             <button
               onClick={() => handleSend("Nyalakan kipas kandang sekarang")}
               disabled={isProcessing}
-              className="px-3 py-1.5 bg-white hover:bg-[#D88B45] hover:text-white border border-[#E5E7E2] rounded-full text-[11px] font-medium text-[#252B27] flex items-center gap-1.5 whitespace-nowrap shadow-xs transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-white hover:bg-[#D88B45] hover:text-white border border-[#E5E7E2] rounded-full text-[11px] font-medium text-[#252B27] flex items-center gap-1.5 whitespace-nowrap shadow-xs hover:shadow-sm transition-all cursor-pointer active:scale-95"
             >
               <Fan className="w-3.5 h-3.5" />
               <span>Nyalakan Kipas</span>
@@ -219,7 +220,7 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
             <button
               onClick={() => handleSend("Beri pakan ayam otomatis")}
               disabled={isProcessing}
-              className="px-3 py-1.5 bg-white hover:bg-[#D88B45] hover:text-white border border-[#E5E7E2] rounded-full text-[11px] font-medium text-[#252B27] flex items-center gap-1.5 whitespace-nowrap shadow-xs transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-white hover:bg-[#D88B45] hover:text-white border border-[#E5E7E2] rounded-full text-[11px] font-medium text-[#252B27] flex items-center gap-1.5 whitespace-nowrap shadow-xs hover:shadow-sm transition-all cursor-pointer active:scale-95"
             >
               <Utensils className="w-3.5 h-3.5" />
               <span>Beri Pakan</span>
@@ -228,7 +229,7 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
             <button
               onClick={() => handleSend("Cek kondisi suhu dan gas")}
               disabled={isProcessing}
-              className="px-3 py-1.5 bg-white hover:bg-[#D88B45] hover:text-white border border-[#E5E7E2] rounded-full text-[11px] font-medium text-[#252B27] flex items-center gap-1.5 whitespace-nowrap shadow-xs transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-white hover:bg-[#D88B45] hover:text-white border border-[#E5E7E2] rounded-full text-[11px] font-medium text-[#252B27] flex items-center gap-1.5 whitespace-nowrap shadow-xs hover:shadow-sm transition-all cursor-pointer active:scale-95"
             >
               <Activity className="w-3.5 h-3.5" />
               <span>Cek Status</span>
@@ -236,7 +237,7 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#FAF9F5]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FAF9F5]">
             {messages.map((m) => (
               <div
                 key={m.id}
@@ -245,7 +246,7 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
                 <div
                   className={`max-w-[85%] p-3.5 rounded-2xl text-xs leading-relaxed ${
                     m.sender === "user"
-                      ? "bg-[#34443B] text-white rounded-br-xs"
+                      ? "bg-[#34443B] text-white rounded-br-xs shadow-xs"
                       : "bg-white text-[#252B27] border border-[#E5E7E2] shadow-xs rounded-bl-xs"
                   }`}
                 >
@@ -300,15 +301,15 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
             ))}
 
             {isProcessing && (
-              <div className="flex items-center gap-2 text-xs text-[#777F79] italic p-2 bg-white rounded-xl border border-[#E5E7E2] w-fit">
+              <div className="flex items-center gap-2 text-xs text-[#777F79] italic p-2.5 bg-white rounded-xl border border-[#E5E7E2] w-fit shadow-xs">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#D88B45]" />
                 <span>AI sedang menganalisis & memproses hardware...</span>
               </div>
             )}
           </div>
 
-          {/* Drawer Input Field */}
-          <div className="p-3 bg-white border-t border-[#E5E7E2]">
+          {/* Floating Input Field Bar */}
+          <div className="p-3 bg-white border-t border-[#E5E7E2] shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -322,12 +323,12 @@ export const AiFloatingDrawer: React.FC<AiFloatingDrawerProps> = ({
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ketik instruksi (cth: nyalakan kipas)..."
                 disabled={isProcessing}
-                className="flex-1 text-xs px-3.5 py-2.5 rounded-full border border-[#E5E7E2] focus:outline-none focus:border-[#D88B45] bg-[#F5F5F2]"
+                className="flex-1 text-xs px-3.5 py-2.5 rounded-full border border-[#E5E7E2] focus:outline-none focus:border-[#D88B45] focus:ring-1 focus:ring-[#D88B45] bg-[#F5F5F2] transition-all"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isProcessing}
-                className="w-9 h-9 rounded-full bg-[#D88B45] hover:bg-[#C67833] disabled:opacity-50 text-white flex items-center justify-center transition-transform active:scale-95 cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-full bg-[#D88B45] hover:bg-[#C67833] disabled:opacity-50 text-white flex items-center justify-center transition-transform active:scale-95 cursor-pointer shrink-0 shadow-sm"
               >
                 <Send className="w-4 h-4" />
               </button>

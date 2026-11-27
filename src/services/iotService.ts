@@ -46,7 +46,7 @@ export function setSavedSettings(settings: FarmThresholdSettings): void {
   } catch {}
 }
 
-export async function fetchEspData(ip: string, timeoutMs = 6000): Promise<SensorData | null> {
+export async function fetchEspData(ip: string, timeoutMs = 800): Promise<SensorData | null> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
@@ -57,14 +57,34 @@ export async function fetchEspData(ip: string, timeoutMs = 6000): Promise<Sensor
     const d = await res.json();
     
     if (typeof d.temperature !== "undefined" || typeof d.fan_status !== "undefined") {
+      const dist = typeof d.distance === "number" ? Math.round(d.distance * 10) / 10 : 5.0;
+      let capPct = 0;
+      if (dist <= 4.7) {
+        capPct = 100;
+      } else if (dist >= 4.9) {
+        capPct = 0;
+      } else {
+        capPct = Math.round(((4.9 - dist) / (4.9 - 4.7)) * 100);
+      }
+
+      const waterDist = typeof d.water_distance === "number" ? Math.round(d.water_distance * 10) / 10 : 5.0;
+      let waterPct = 0;
+      if (waterDist <= 4.9) {
+        waterPct = 100;
+      } else if (waterDist >= 5.1) {
+        waterPct = 0;
+      } else {
+        waterPct = Math.round(((5.1 - waterDist) / (5.1 - 4.9)) * 100);
+      }
+
       return {
         temperature: typeof d.temperature === "number" ? Math.round(d.temperature * 10) / 10 : 25.0,
         humidity: typeof d.humidity === "number" ? Math.round(d.humidity) : 50,
         gas: typeof d.gas === "number" ? Math.round(d.gas) : 380,
-        distance: typeof d.distance === "number" ? Math.round(d.distance * 10) / 10 : 10.0,
-        capacity_pct: typeof d.capacity_pct === "number" ? Math.round(d.capacity_pct) : 50,
-        water_distance: typeof d.water_distance === "number" ? Math.round(d.water_distance * 10) / 10 : 8.0,
-        water_pct: typeof d.water_pct === "number" ? Math.round(d.water_pct) : 50,
+        distance: dist,
+        capacity_pct: capPct,
+        water_distance: waterDist,
+        water_pct: waterPct,
         fan_status: Boolean(d.fan_status),
         pump_status: Boolean(d.pump_status),
         feed_status: Boolean(d.feed_status),

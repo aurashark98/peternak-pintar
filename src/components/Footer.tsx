@@ -1,6 +1,7 @@
 import React from "react";
 import { NavMenu } from "../types";
 import { ShieldCheck, Cpu, MapPin, Mail } from "lucide-react";
+import logoImg from "../assets/images/logo.png";
 
 interface FooterProps {
   onSelectMenu: (menu: NavMenu) => void;
@@ -16,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectMenu, espIp, isConnected
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img 
-                src="/images/logo.png" 
+                src={logoImg} 
                 alt="Peternak Pintar Logo" 
                 className="h-12 w-auto object-contain bg-white rounded-md p-1 shadow-xs"
               />

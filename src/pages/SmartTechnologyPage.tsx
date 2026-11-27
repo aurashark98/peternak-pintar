@@ -1,12 +1,13 @@
 import React from "react";
-import { 
-  Cpu, 
-  ArrowRight, 
-  Activity, 
-  Server, 
+import {
+  Cpu,
+  ArrowRight,
+  Activity,
+  Server,
   Terminal
 } from "lucide-react";
 import { NavMenu } from "../types";
+import iotTabletImg from "../assets/images/iot-tablet.jpg";
 
 interface SmartTechnologyPageProps {
   onNavigate: (menu: NavMenu) => void;
@@ -32,7 +33,7 @@ export const SmartTechnologyPage: React.FC<SmartTechnologyPageProps> = ({ onNavi
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         <div className="relative rounded-2xl overflow-hidden border border-[#E5E7E2] shadow-sm">
           <img
-            src="/images/iot-tablet.jpg"
+            src={iotTabletImg}
             alt="Tablet IoT Monitoring in Coop"
             className="w-full h-[400px] object-cover"
           />

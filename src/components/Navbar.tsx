@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { NavMenu, SensorData } from "../types";
 import { KNOWN_ESP_IPS, setSavedEspIp } from "../services/iotService";
+import logoImg from "../assets/images/logo.png";
 
 interface NavbarProps {
   currentMenu: NavMenu;
@@ -66,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <div className="w-9 h-9 rounded-full overflow-hidden border border-[#DCDFD8] bg-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform shrink-0">
                   <img
-                    src="/images/logo.png"
+                    src={logoImg}
                     alt="Peternak Pintar Logo"
                     className="w-full h-full object-cover"
                   />

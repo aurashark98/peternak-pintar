@@ -12,6 +12,11 @@ import {
   Compass
 } from "lucide-react";
 import { SensorData, NavMenu } from "../types";
+import heroFarmImg from "../assets/images/hero-farm.jpg";
+import vetImg from "../assets/images/biosecurity-vet.jpg";
+import feedingLineImg from "../assets/images/feeding-line.jpg";
+import coopInteriorImg from "../assets/images/coop-interior.jpg";
+import iotTabletImg from "../assets/images/iot-tablet.jpg";
 
 interface HomePageProps {
   sensor: SensorData;
@@ -33,7 +38,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* Full-bleed Background Image with Cinematic Ken Burns Movement */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
-            src="/images/hero-farm.jpg"
+            src={heroFarmImg}
             alt="Peternak Pintar Smart Poultry Farm"
             className="w-full h-full object-cover object-center animate-kenburns scale-105"
           />
@@ -194,7 +199,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="relative group">
             <div className="rounded-2xl overflow-hidden border border-[#E5E7E2] shadow-sm">
               <img
-                src="/images/biosecurity-vet.jpg"
+                src={vetImg}
                 alt="Veterinarian & Biosecurity inspection"
                 className="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -273,7 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             <div className="rounded-xl overflow-hidden border border-[#E5E7E2]">
               <img
-                src="/images/feeding-line.jpg"
+                src={feedingLineImg}
                 alt="Automated Feeding Line"
                 className="w-full h-56 object-cover"
               />
@@ -285,7 +290,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <div className="rounded-xl overflow-hidden border border-[#E5E7E2]">
               <img
-                src="/images/coop-interior.jpg"
+                src={coopInteriorImg}
                 alt="Coop Interior Closed House"
                 className="w-full h-56 object-cover"
               />
@@ -304,7 +309,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="relative">
             <div className="rounded-xl overflow-hidden border border-[#E5E7E2] shadow-sm">
               <img
-                src="/images/iot-tablet.jpg"
+                src={iotTabletImg}
                 alt="Farmer operating digital IoT tablet"
                 className="w-full h-[380px] object-cover"
               />

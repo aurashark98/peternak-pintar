@@ -6,6 +6,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import { NavMenu } from "../types";
+import vetImg from "../assets/images/biosecurity-vet.jpg";
 
 interface AboutFarmPageProps {
   onNavigate: (menu: NavMenu) => void;
@@ -29,7 +30,7 @@ export const AboutFarmPage: React.FC<AboutFarmPageProps> = ({ onNavigate }) => {
 
       <div className="relative rounded-2xl overflow-hidden border border-[#E5E7E2] shadow-sm">
         <img
-          src="/images/biosecurity-vet.jpg"
+          src={vetImg}
           alt="Biosecurity and Veterinary Care"
           className="w-full h-[450px] object-cover"
         />

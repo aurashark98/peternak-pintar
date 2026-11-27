@@ -8,6 +8,8 @@ import {
   Gauge
 } from "lucide-react";
 import { NavMenu } from "../types";
+import coopInteriorImg from "../assets/images/coop-interior.jpg";
+import feedingLineImg from "../assets/images/feeding-line.jpg";
 
 interface FarmManagementPageProps {
   onNavigate: (menu: NavMenu) => void;
@@ -125,7 +127,7 @@ export const FarmManagementPage: React.FC<FarmManagementPageProps> = ({ onNaviga
 
               <div className="rounded-xl overflow-hidden border border-[#E5E7E2]">
                 <img
-                  src="/images/coop-interior.jpg"
+                  src={coopInteriorImg}
                   alt="Coop Interior"
                   className="w-full h-64 object-cover"
                 />
@@ -165,7 +167,7 @@ export const FarmManagementPage: React.FC<FarmManagementPageProps> = ({ onNaviga
 
               <div className="rounded-xl overflow-hidden border border-[#E5E7E2]">
                 <img
-                  src="/images/feeding-line.jpg"
+                  src={feedingLineImg}
                   alt="Feeding Line"
                   className="w-full h-64 object-cover"
                 />

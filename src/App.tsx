@@ -98,6 +98,11 @@ export default function App() {
 
         // Evaluate Environmental Threshold Alerts
         setAlerts(evaluateAlerts(liveData, settingsRef.current));
+
+        // Auto-Trigger Failsafe: Jika pakan kosong (> 4.9 cm) namun servo belum membuka
+        if (liveData.distance > 4.9 && !liveData.feed_status && liveData.mode === "auto") {
+          sendEspCommand(ip, "feed").catch(() => {});
+        }
       } else {
         setIsConnected(false);
       }
@@ -112,7 +117,8 @@ export default function App() {
       while (active) {
         await pollTelemetry();
         if (!active) break;
-        await new Promise((r) => setTimeout(r, 1500));
+        // Polling ultra real-time 0.2 detik (200ms) sesuai instruksi
+        await new Promise((r) => setTimeout(r, 200));
       }
     };
     runLoop();
