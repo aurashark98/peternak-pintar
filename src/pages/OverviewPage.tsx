@@ -26,6 +26,7 @@ import {
   CartesianGrid 
 } from "recharts";
 import { SensorData, AlertItem, HistoricalReading, NavMenu } from "../types";
+import { calculateAmoniaPpm, getAmoniaStatus } from "../services/iotService";
 
 interface OverviewPageProps {
   sensor: SensorData;
@@ -44,7 +45,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 }) => {
   // Environmental Analysis
   const isTempHigh = sensor.temperature > 32;
-  const isGasHigh = sensor.gas > 400;
+  const amoniaPpm = calculateAmoniaPpm(sensor.gas);
+  const amoniaStatus = getAmoniaStatus(amoniaPpm);
+  const isGasHigh = amoniaPpm >= 25;
   const isWaterLow = sensor.water_pct < 20;
   const isFeedLow = sensor.capacity_pct < 20;
 
@@ -165,22 +168,30 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </div>
 
               {/* 3. Gas Amonia */}
-              <div className={`p-4 rounded-md border flex flex-col justify-between ${
-                isGasHigh ? "bg-[#C65348]/5 border-[#C65348]/30" : "bg-[#F5F5F2]/40 border-[#E5E7E2]"
-              }`}>
+              <div 
+                className="p-4 rounded-md border flex flex-col justify-between"
+                style={{ 
+                  backgroundColor: `${amoniaStatus.color}0A`, 
+                  borderColor: `${amoniaStatus.color}40` 
+                }}
+              >
                 <div className="flex items-center justify-between text-[#777F79] mb-2">
                   <span className="text-[11px] font-semibold">Gas Amonia</span>
-                  <Wind className={`w-4 h-4 ${isGasHigh ? "text-[#C65348]" : "text-[#55836A]"}`} />
+                  <Wind className="w-4 h-4" style={{ color: amoniaStatus.color }} />
                 </div>
                 <div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl font-bold font-mono text-[#252B27] tracking-tight">{sensor.gas}</span>
-                    <span className="text-xs font-semibold text-[#777F79]">RAW</span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl font-bold font-mono text-[#252B27] tracking-tight">{amoniaPpm}</span>
+                    <span className="text-xs font-semibold text-[#777F79]">PPM</span>
+                    <span className="text-[10px] text-[#9BA39D] font-mono">({sensor.gas})</span>
                   </div>
-                  <div className="mt-1 text-[11px] flex justify-between">
-                    <span className="text-[#68776A]">Ambang: 400</span>
-                    <span className={isGasHigh ? "text-[#C65348] font-bold" : "text-[#55836A] font-semibold"}>
-                      {isGasHigh ? "WASPADA" : "BERSIH"}
+                  <div className="mt-1 text-[11px] flex justify-between items-center">
+                    <span className="text-[#68776A] text-[10px]">&lt;20 Ideal</span>
+                    <span 
+                      className="font-bold text-[10px] px-1.5 py-0.5 rounded"
+                      style={{ backgroundColor: `${amoniaStatus.color}1E`, color: amoniaStatus.color }}
+                    >
+                      {amoniaStatus.label}
                     </span>
                   </div>
                 </div>

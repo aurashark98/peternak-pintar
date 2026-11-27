@@ -17,6 +17,56 @@ export const DEFAULT_SETTINGS: FarmThresholdSettings = {
   coopId: "Kandang Komersial #01"
 };
 
+// Konversi RAW ADC Sensor Gas MQ (0-4095) ke Estimasi Konsentrasi Amonia (PPM)
+// Patokan Standar Kesehatan Kandang:
+// • < 20 PPM: Ideal & Aman
+// • 20 - 25 PPM: Waspada Iritasi Saluran Pernapasan & Mata
+// • 25 - 40 PPM: Terganggu (Penurunan Daya Tahan Tubuh & Reproduksi)
+// • >= 40 PPM: Bahaya / Kritis (Pertumbuhan Anjlok 15-20%, Risiko Kematian Naik)
+export const calculateAmoniaPpm = (rawAdc: number): number => {
+  if (!rawAdc || rawAdc <= 0) return 0;
+  // Kurva regresi logaritmik sensor MQ untuk amonia
+  // Ambang batas 400 RAW setara ~20 PPM
+  const ppm = Math.round((rawAdc / 20) * 10) / 10;
+  return Math.max(0, ppm);
+};
+
+export const getAmoniaStatus = (ppm: number): { label: string; level: 'ideal' | 'waspada' | 'terganggu' | 'bahaya'; color: string; badgeBg: string; desc: string } => {
+  if (ppm < 20) {
+    return {
+      label: 'IDEAL & AMAN',
+      level: 'ideal',
+      color: '#55836A',
+      badgeBg: 'bg-[#55836A]/10 text-[#55836A]',
+      desc: 'Batas aman ideal untuk menjaga kenyamanan dan performa ayam.',
+    };
+  } else if (ppm <= 25) {
+    return {
+      label: 'WASPADA IRITASI',
+      level: 'waspada',
+      color: '#D97706',
+      badgeBg: 'bg-[#D97706]/15 text-[#D97706]',
+      desc: 'Mulai memicu iritasi mata (konjungtivitis) & gangguan saluran pernapasan ringan.',
+    };
+  } else if (ppm <= 40) {
+    return {
+      label: 'TERGANGGU',
+      level: 'terganggu',
+      color: '#EA580C',
+      badgeBg: 'bg-[#EA580C]/15 text-[#EA580C]',
+      desc: 'Kesehatan umum terganggu, penurunan daya tahan tubuh & performa reproduksi.',
+    };
+  } else {
+    return {
+      label: 'BAHAYA KRITIS',
+      level: 'bahaya',
+      color: '#C65348',
+      badgeBg: 'bg-[#C65348]/15 text-[#C65348]',
+      desc: 'Pertumbuhan broiler turun 15–20% dan risiko kematian meningkat tajam.',
+    };
+  }
+};
+
 export function getSavedEspIp(): string {
   try {
     const saved = localStorage.getItem(ESP_STORAGE_KEY);

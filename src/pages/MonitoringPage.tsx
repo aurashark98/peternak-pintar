@@ -28,6 +28,7 @@ import {
   MousePointer
 } from "lucide-react";
 import { SensorData, HistoricalReading, DeviceActionLog } from "../types";
+import { calculateAmoniaPpm, getAmoniaStatus } from "../services/iotService";
 import { KNOWN_ESP_IPS } from "../services/iotService";
 
 interface MonitoringPageProps {
@@ -220,42 +221,55 @@ export const MonitoringPage: React.FC<MonitoringPageProps> = ({
         </div>
 
         {/* Card 3: Gas Amonia */}
-        <div className="farm-card p-5 bg-white space-y-3 rounded-2xl hover:-translate-y-1 hover:shadow-md transition-all duration-300 border border-[#E5E7E2] group cursor-pointer">
-          <div className="flex items-center justify-between text-[#777F79]">
-            <span className="text-xs font-bold uppercase tracking-wider group-hover:text-[#34443B] transition-colors">
-              Gas Amonia
-            </span>
-            <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110 ${
-              sensor.gas > 400 ? "bg-[#C65348]/15 text-[#C65348]" : "bg-[#55836A]/10 text-[#55836A]"
-            }`}>
-              <Wind className={`w-4 h-4 ${sensor.gas > 400 ? "animate-bounce" : ""}`} />
+        {(() => {
+          const ppm = calculateAmoniaPpm(sensor.gas);
+          const status = getAmoniaStatus(ppm);
+          const isDanger = ppm >= 25;
+          return (
+            <div className="farm-card p-5 bg-white space-y-3 rounded-2xl hover:-translate-y-1 hover:shadow-md transition-all duration-300 border border-[#E5E7E2] group cursor-pointer">
+              <div className="flex items-center justify-between text-[#777F79]">
+                <span className="text-xs font-bold uppercase tracking-wider group-hover:text-[#34443B] transition-colors">
+                  Gas Amonia
+                </span>
+                <div 
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110`}
+                  style={{ backgroundColor: `${status.color}18`, color: status.color }}
+                >
+                  <Wind className={`w-4 h-4 ${isDanger ? "animate-bounce" : ""}`} />
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-3xl font-serif font-bold text-[#252B27] group-hover:text-[#34443B] transition-colors">
+                  {isConnected ? ppm : "--"}
+                </span>
+                <span className="text-xs text-[#777F79] font-medium">PPM</span>
+                <span className="text-[11px] font-mono text-[#9BA39D]">({sensor.gas} RAW)</span>
+              </div>
+              {/* Animated Gas Safety Meter Bar */}
+              <div className="space-y-1.5 pt-1">
+                <div className="w-full bg-[#E5E7E2]/70 h-2 rounded-full overflow-hidden">
+                  <div 
+                    className="h-full rounded-full transition-all duration-700 ease-out"
+                    style={{ 
+                      backgroundColor: status.color, 
+                      width: `${Math.min(100, Math.max(8, (ppm / 50) * 100))}%` 
+                    }}
+                  />
+                </div>
+                <div className="text-[10px] text-[#777F79] flex items-center justify-between font-mono">
+                  <span>&lt;20 Ideal</span>
+                  <span className="font-bold text-[10px] px-1.5 py-0.5 rounded" style={{ backgroundColor: `${status.color}20`, color: status.color }}>
+                    {status.label}
+                  </span>
+                  <span>&gt;40 Bahaya</span>
+                </div>
+                <p className="text-[10px] leading-tight text-[#777F79] italic line-clamp-1">
+                  {status.desc}
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-3xl font-serif font-bold text-[#252B27] group-hover:text-[#34443B] transition-colors">
-              {isConnected ? sensor.gas : "--"}
-            </span>
-            <span className="text-xs text-[#777F79] font-medium">RAW</span>
-          </div>
-          {/* Animated Gas Safety Meter Bar */}
-          <div className="space-y-1 pt-1">
-            <div className="w-full bg-[#E5E7E2]/70 h-2 rounded-full overflow-hidden">
-              <div 
-                className={`h-full rounded-full transition-all duration-700 ease-out ${
-                  sensor.gas > 400 ? "bg-[#C65348] animate-pulse" : "bg-[#55836A]"
-                }`}
-                style={{ width: `${Math.min(100, Math.max(5, (sensor.gas / 700) * 100))}%` }}
-              />
-            </div>
-            <div className="text-[10px] text-[#777F79] flex items-center justify-between font-mono">
-              <span>0 RAW</span>
-              <span className={sensor.gas > 400 ? "text-[#C65348] font-bold" : "text-[#55836A] font-bold"}>
-                {sensor.gas > 400 ? "EMISI TINGGI" : "UDARA BERSIH"}
-              </span>
-              <span>700 RAW</span>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
 
         {/* Card 4: Silo Pakan */}
         <div className="farm-card p-5 bg-white space-y-3 rounded-2xl hover:-translate-y-1 hover:shadow-md transition-all duration-300 border border-[#E5E7E2] group cursor-pointer">
